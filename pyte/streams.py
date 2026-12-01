@@ -355,6 +355,8 @@ class Stream(object):
                     char = yield
                     if char == ESC:
                         char += yield
+                        if char not in OSC_TERMINATORS:
+                            break  # Cancelled by another escape sequence.
                     if char in OSC_TERMINATORS:
                         break
                     else:
